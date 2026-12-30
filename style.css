@@ -66,15 +66,17 @@ input,select,textarea{border-radius:14px}
   width:105px;
   height:46px;
   flex:0 0 105px;
-  border:5px solid #fff;
-  border-radius:14px;
-  background-color:#fff;
-  background-image:url("assets/Zuri logo.png");
+  border:0;
+  border-radius:0;
+  background-color:transparent;
+  background-image:url("assets/zuri-transparent.png");
   background-size:contain;
   background-repeat:no-repeat;
   background-position:center;
 }
 .footer-bottom span{color:#071e2b}
+.footer-bottom::after{content:"Built by Zuri";font-size:10px;font-weight:700;letter-spacing:1px;color:#071e2b}
+.auth-switch{font-size:12px;margin-top:22px}.auth-switch a{color:var(--teal);font-weight:700}
 
 @media(max-width:800px){
   .footer-bottom{flex-wrap:wrap;padding:16px;border-radius:14px}

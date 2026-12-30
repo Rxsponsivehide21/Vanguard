@@ -13,7 +13,7 @@ async function updateAuthLinks(){
     if(!data.session){window.location.replace('login.html');return;}
     document.querySelector('#account-email').textContent=data.session.user.email;
   }
-  if(document.querySelector('#login-form')&&data.session)window.location.replace('account.html');
+  if((document.querySelector('#login-form')||document.querySelector('#signup-form'))&&data.session)window.location.replace('account.html');
 }
 
 const loginForm=document.querySelector('#login-form');
@@ -30,6 +30,26 @@ if(loginForm){
     });
     if(error){status.textContent=error.message==='Email not confirmed'?'Check your email and confirm the account before logging in.':error.message;submit.disabled=false;return;}
     window.location.replace('account.html');
+  });
+}
+
+const signupForm=document.querySelector('#signup-form');
+if(signupForm){
+  signupForm.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const status=document.querySelector('#signup-status');
+    const submit=signupForm.querySelector('[type="submit"]');
+    submit.disabled=true;
+    status.textContent='Creating your account…';
+    const {data,error}=await authClient.auth.signUp({
+      email:signupForm.email.value.trim(),
+      password:signupForm.password.value,
+      options:{data:{full_name:signupForm.name.value.trim()}}
+    });
+    if(error){status.textContent=error.message;submit.disabled=false;return;}
+    if(data.session){window.location.replace('account.html');return;}
+    status.textContent='Account created. Check your email and confirm your address before logging in.';
+    submit.disabled=false;
   });
 }
 
